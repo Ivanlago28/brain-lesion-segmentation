@@ -27,6 +27,10 @@ The experiments compare 2D and 3D configurations on multiple sclerosis lesions a
 5. Plan and preprocess datasets, train five cross-validation folds, predict on the test set, postprocess and evaluate.
 6. Inspect predicted masks with BioImage Suite Web.
 
-## Repository status
+## Repository contents
 
-Initial documentation only. Original scripts, preprocessing notebook and detailed reproduction guide are pending import. Exact upstream revisions and local trainer modifications remain to be documented. No patient datasets, model weights or third-party templates are redistributed here. No redistribution license has yet been assigned.
+- `src/dataset_preparation/`: original dataset preparation scripts.
+- `src/preprocessing/`: original preprocessing notebook.
+- [User guide](docs/USER_GUIDE.md): environment setup and experimental workflow.
+
+The thesis PDF and template binaries are pending manual import. Exact upstream revisions and local trainer modifications remain to be documented. No patient datasets or model weights are redistributed. No redistribution license has yet been assigned. Source text is imported without intentional code changes; line endings may differ from the original uploads.
