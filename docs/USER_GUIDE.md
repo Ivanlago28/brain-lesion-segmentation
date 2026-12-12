@@ -1,16 +1,25 @@
-# User guide — reproducing the original experiments
+# Appendix I: User guide
 
-This guide expands Appendix I of the original thesis. Commands reproduce the documented workflow; they have not been executed or validated in this repository. Adjust local paths before running. The original source files are retained.
+This appendix describes the steps necessary to reproduce the experiments carried out in this work on a new computer, starting from an unconfigured system.
+
+This English adaptation follows Appendix I of the [original Spanish thesis](TFG_Iv%C3%A1n_Lago_Guerreira.pdf). Repository-specific notes are identified separately. Commands have not been rerun.
 
 ## A.1 System requirements
 
-Windows with WSL2 and an NVIDIA CUDA-compatible GPU. The original work used native Windows for nnU-Net v2 and Ubuntu 20.04 under WSL2 for U-Mamba. Consult the [nnU-Net hardware and installation documentation](https://github.com/MIC-DKFZ/nnUNet).
+To reproduce the environment used in this work, a Windows system with WSL2 enabled and an NVIDIA CUDA-compatible GPU is recommended (although it may be possible to run both algorithms on a single Ubuntu 20.04 system). The original work used native Windows for nnU-Net v2 and Ubuntu 20.04 under WSL2 for U-Mamba. Consult the [nnU-Net hardware and installation documentation](https://github.com/MIC-DKFZ/nnUNet).
 
-## A.2 Virtual environments
+## A.2 Creation of virtual environments
 
-### nnU-Net v2 (native Windows)
+Separate virtual environments were used in this thesis to satisfy the different dependencies of the code and algorithms. Correct configuration of the execution environments is essential for reproducibility. While nnU-Net v2 can run natively on Windows, U-Mamba requires a Linux-based environment to compile its specific kernels.
 
-The thesis specifies NVIDIA driver 560.94 or newer for its CUDA 12.6 setup. Create and activate an isolated Python environment. For example, the following PowerShell environment creation commands are illustrative additions, not a verbatim record of the original installation:
+### 1. nnU-Net v2 (native Windows)
+
+#### A. Drivers and compatibility
+
+The thesis specifies NVIDIA driver 560.94 or newer for its CUDA 12.6 setup. 
+#### B. Framework installation
+
+Create and activate an isolated Python environment. For example, the following PowerShell environment creation commands are illustrative additions, not a verbatim record of the original installation:
 
 ```powershell
 python -m venv entorno_nnUNet
@@ -22,6 +31,8 @@ pip install -e .
 
 Editable installation permits local changes such as adjusting training epochs. The exact upstream revision and original trainer modifications have not been recovered.
 
+#### C. Environment variables
+
 Configure the three mandatory environment variables. Example PowerShell session settings (adapt paths):
 
 ```powershell
@@ -32,13 +43,19 @@ $env:nnUNet_results = 'C:\TFG\nnUNet_results'
 
 These store raw NIfTI data, framework-preprocessed data, and training outputs respectively. Persist them in Windows environment settings if desired.
 
-### U-Mamba (WSL2, Ubuntu 20.04)
+### 2. U-Mamba (WSL2, Ubuntu 20.04)
+
+U-Mamba depends on causal convolution and selective scan layers requiring low-level C++ and CUDA compilation.
+
+#### A. Distribution preparation
 
 Install the distribution from PowerShell:
 
 ```powershell
 wsl --install -d Ubuntu-20.04
 ```
+
+#### B. Conda environment management
 
 Inside Ubuntu, install Miniconda and initialize Conda when prompted. Reopen the shell if necessary.
 
@@ -47,10 +64,20 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 conda create -n entorno_umamba python=3.10 -y
 conda activate entorno_umamba
+```
+
+#### C. Critical dependencies
+
+```bash
 pip install torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cu118
 pip install ninja wheel
 pip install causal-conv1d==1.2.0.post2 --no-build-isolation
 pip install mamba-ssm==1.2.0 --no-build-isolation
+```
+
+#### D. Architecture installation
+
+```bash
 git clone https://github.com/bowang-lab/U-Mamba
 cd U-Mamba/umamba
 pip install -e .
@@ -66,7 +93,7 @@ export nnUNet_results=/mnt/c/TFG/U-Mamba/data/nnUNet_results
 
 ### MRI preprocessing environment
 
-The original notebook was run in a separate environment named entorno_preprocesar using Jupyter. Its imaging dependencies include ANTsPy, ANTsPyNet, NiBabel, SimpleITK, NumPy, OpenCV and SciPy. Consult the notebook imports for the complete dependency list. Exact package versions and the original environment creation commands are not recorded in Appendix I.
+The original notebook was run in a separate environment named entorno_preprocesar using Jupyter. Repository note: the notebook imports ANTsPy, ANTsPyNet, NiBabel, SimpleITK, NumPy, OpenCV, SciPy, Pandas, Matplotlib, Nilearn, Intensity Normalization, Batchgenerators and nnU-Net v2. Consult the notebook imports for the complete dependency list. Exact package versions and the original environment creation commands are not recorded in Appendix I.
 
 ## A.3 Dataset acquisition and organization
 
@@ -94,7 +121,7 @@ template = r'C:\TFG\PC_NUEVO_PRUEBA\data\templates\MRI225\NMRI225_Flair.nii'
 
 ```
 
-The paths above use a consistent local Templates directory; adjust to the actual files. Template binaries are pending manual import and license review.
+The paths above use a consistent local Templates directory; adjust to the actual files. The three template binaries are now included under `data/templates/`. Repository note: install Git LFS and run `git lfs pull` after cloning to retrieve MRI225. Redistribution terms remain subject to review.
 
 Choose the dataset-specific call:
 
@@ -109,7 +136,7 @@ preprocess_dataset(input_dir, base_dir, template, participants_file, id_col, col
 
 The original output path was C:\TFG\PC_NUEVO_PRUEBA\Resultados_preprocesamiento\nnUNet\input. Review the notebook's deletion operations before execution and keep backups.
 
-## A.5 Experimental design
+## A.5 Experimental design and training
 
 Transfer the resulting dataset to nnUNet_raw. Each dataset contains imagesTr, labelsTr, imagesTs, labelsTs and dataset.json.
 
@@ -124,7 +151,7 @@ Transfer the resulting dataset to nnUNet_raw. Each dataset contains imagesTr, la
 
 The following commands reproduce the appendix's 2D example for dataset 450. Repeat with the appropriate dataset ID and configuration for other experiments, including 3d_fullres. Exact local trainer changes and experiment-specific epoch settings remain undocumented.
 
-## A.6 Training, inference and evaluation
+## A.6 Experimental design and execution
 
 ### nnU-Net v2
 
@@ -178,10 +205,10 @@ nnUNetv2_evaluate_folder /mnt/c/TFG/U-Mamba/data/nnUNet_raw/Dataset450_Esclerosi
 
 The evaluation JSON files enable quantitative comparison. Verify the actual metrics exported by the installed version; Hausdorff distance is not assumed to be available from the standard evaluation command.
 
-## A.7 Qualitative analysis
+## A.7 Visualization and analysis of results
 
 Use [BioImage Suite Web Editor](https://bioimagesuiteweb.github.io/webapp/editor.html) to load the MRI volume and overlay the predicted segmentation as an Objectmap. Compare with the ground-truth mask.
 
 ## Reproducibility limitations
 
-The original thesis PDF and template binaries are pending manual import. Exact upstream revisions, trainer modifications and preprocessing dependency versions remain to be recovered. No experiments have been rerun. The examples above preserve the documented training workflow, not a guarantee of compatibility with current upstream releases.
+The original thesis PDF and template binaries are included. Exact upstream revisions, trainer modifications and preprocessing dependency versions remain to be recovered. No experiments have been rerun. The examples above preserve the documented training workflow, not a guarantee of compatibility with current upstream releases.
