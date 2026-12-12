@@ -8,13 +8,19 @@ Research project developed as a Bachelor's thesis at the University of Málaga, 
 
 [Published conference paper (Springer)](https://doi.org/10.1007/978-3-032-43170-7_2) · [Full Bachelor's thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf)
 
+## Project resources
+
+- [Defense presentation (Spanish PPTX)](docs/TFG_Iv%C3%A1n_Lago_v2.pptx)
+- [Video demonstration (MP4)](docs/DEMO_TFG.mp4)
+- [User guide](docs/USER_GUIDE.md)
+
 ## Research scope
 
 The experiments compare 2D and 3D configurations on multiple sclerosis lesions and brain metastases using MRI225, MNI152 and SRI24 registration templates. The thesis reports that 3D configurations outperform 2D configurations in both datasets, while the relative benefit of U-Mamba depends on lesion morphology. These are findings of the original experiments, not independently reproduced results.
 
 ## Experimental results
 
-The original thesis reports 15 completed configurations out of 24 planned (Table 4.1). All 12 multiple-sclerosis configurations were evaluated; for metastases, only MRI225 was evaluated, with nnU-Net 2D/3D and U-Mamba 3D.
+At the time of thesis submission, 15 of the 24 planned configurations had been completed (Table 4.1). All 12 multiple-sclerosis configurations were evaluated; for metastases, only MRI225 was evaluated, with nnU-Net 2D/3D and U-Mamba 3D. According to the author, the remaining nine configurations were completed before the thesis defense. The [defense presentation](docs/TFG_Iv%C3%A1n_Lago_v2.pptx) reports the expanded set of 24 configurations; the table below retains the results documented in the submitted thesis.
 
 Selected mean test-set results, transcribed from Tables 4.2 and 4.3:
 
@@ -71,7 +77,7 @@ Python, PyTorch, nnU-Net v2, U-Mamba, CUDA, ANTsPy, ANTsPyNet, NiBabel, SimpleIT
 - [Thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf).
 - [User guide](docs/USER_GUIDE.md): environment setup and experimental workflow.
 
-The [original thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf) and the three registration templates are included. This archive preserves the original code and documented procedure. Original environments, generated datasets, checkpoints and evaluation JSON files are no longer available. Exact upstream revisions and local trainer modifications are not established. Reconstructing the workflow requires obtaining the datasets, configuring compatible dependencies and adapting local paths; exact numerical reproduction is not guaranteed. No patient datasets or model weights are redistributed. No redistribution license has yet been assigned. Source text is imported without intentional code changes; line endings may differ from the original uploads.
+The [original thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf) and the three registration templates are included. This archive preserves the original code and documented procedure. Original environments, generated datasets, checkpoints and evaluation JSON files are no longer available. Exact upstream revisions and local trainer modifications are not established. Reconstructing the workflow requires obtaining the datasets, configuring compatible dependencies and adapting local paths; exact numerical reproduction is not guaranteed. No full patient datasets or model weights are included; the thesis and defense materials contain illustrative medical images. No redistribution license has yet been assigned. Source text is imported without intentional code changes; line endings may differ from the original uploads.
 
 ## Third-party materials and publication status
 
