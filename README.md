@@ -4,11 +4,30 @@ Research project developed as a Bachelor's thesis at the University of Málaga, 
 
 ## Publication
 
-[Deep Learning-Based Brain Lesion Segmentation Across MRI Registration Templates](https://doi.org/10.1007/978-3-032-43170-7_2).
+**Deep Learning-Based Brain Lesion Segmentation Across MRI Registration Templates**
+
+[Published conference paper (Springer)](https://doi.org/10.1007/978-3-032-43170-7_2) · [Full Bachelor's thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf)
 
 ## Research scope
 
 The experiments compare 2D and 3D configurations on multiple sclerosis lesions and brain metastases using MRI225, MNI152 and SRI24 registration templates. The thesis reports that 3D configurations outperform 2D configurations in both datasets, while the relative benefit of U-Mamba depends on lesion morphology. These are findings of the original experiments, not independently reproduced results.
+
+## Experimental results
+
+The original thesis reports 15 completed configurations out of 24 planned (Table 4.1). All 12 multiple-sclerosis configurations were evaluated; for metastases, only MRI225 was evaluated, with nnU-Net 2D/3D and U-Mamba 3D.
+
+Selected mean test-set results, transcribed from Tables 4.2 and 4.3:
+
+| Dataset | Template | Model | Configuration | Dice | IoU |
+|---|---|---|---|---:|---:|
+| Multiple sclerosis | MRI225 | nnU-Net v2 | 2D | 0.6408 | 0.4922 |
+| Multiple sclerosis | MRI225 | nnU-Net v2 | 3D | 0.7196 | 0.5728 |
+| Multiple sclerosis | MNI152 | U-Mamba | 3D | 0.7218 | 0.5761 |
+| Brain metastases | MRI225 | nnU-Net v2 | 2D | 0.4207 | 0.3317 |
+| Brain metastases | MRI225 | nnU-Net v2 | 3D | 0.5379 | 0.4575 |
+| Brain metastases | MRI225 | U-Mamba | 3D | 0.7506 | 0.6656 |
+
+These are historical thesis results, not new runs. The full tables, qualitative comparisons and discussion are available in Chapter 4 of the thesis.
 
 ## Original sources
 
@@ -27,10 +46,33 @@ The experiments compare 2D and 3D configurations on multiple sclerosis lesions a
 5. Plan and preprocess datasets, train five cross-validation folds, predict on the test set, postprocess and evaluate.
 6. Inspect predicted masks with BioImage Suite Web.
 
+## Getting started
+
+Install Git and [Git LFS](https://git-lfs.com/), then run:
+
+```bash
+git lfs install
+git clone https://github.com/Ivanlago28/brain-lesion-segmentation.git
+cd brain-lesion-segmentation
+git lfs pull
+```
+
+Follow the user guide to configure the original environments and obtain the datasets.
+
+## Technologies
+
+Python, PyTorch, nnU-Net v2, U-Mamba, CUDA, ANTsPy, ANTsPyNet, NiBabel, SimpleITK and Jupyter.
+
 ## Repository contents
 
 - `src/dataset_preparation/`: original dataset preparation scripts.
 - `src/preprocessing/`: original preprocessing notebook.
+- `data/templates/`: MRI225, MNI152 and SRI24 registration templates, original license notices and archived template packages retained for preservation.
+- [Thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf).
 - [User guide](docs/USER_GUIDE.md): environment setup and experimental workflow.
 
-The thesis PDF and template binaries are pending manual import. Exact upstream revisions and local trainer modifications remain to be documented. No patient datasets or model weights are redistributed. No redistribution license has yet been assigned. Source text is imported without intentional code changes; line endings may differ from the original uploads.
+The [original thesis (Spanish PDF)](docs/TFG_Iv%C3%A1n_Lago_Guerreira.pdf) and the three registration templates are included. This archive preserves the original code and documented procedure. Original environments, generated datasets, checkpoints and evaluation JSON files are no longer available. Exact upstream revisions and local trainer modifications are not established. Reconstructing the workflow requires obtaining the datasets, configuring compatible dependencies and adapting local paths; exact numerical reproduction is not guaranteed. No patient datasets or model weights are redistributed. No redistribution license has yet been assigned. Source text is imported without intentional code changes; line endings may differ from the original uploads.
+
+## Third-party materials and publication status
+
+The original MNI package includes a [copyright and permission notice](data/templates/mni_icbm152_nlin_sym_09a_nifti/COPYING). The SRI24 package includes its [CC BY-SA 3.0 license and citation](data/templates/sri24_spm8/LICENSE.sri24). These notices are retained in their original locations. The provenance and redistribution terms of MRI225, and the applicability of the notices to the exact archived files, require confirmation before public release. The repository is a research archive, not a clinically validated tool. No blanket license is granted for third-party materials.
