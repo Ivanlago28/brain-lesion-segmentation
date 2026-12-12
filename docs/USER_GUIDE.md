@@ -88,9 +88,9 @@ Open src/preprocessing/Preprocessing.ipynb in Jupyter. Configure input_dir, base
 Select one of the original registration templates (local paths shown):
 
 ```python
-template = r'C:\TFG\PC_NUEVO_PRUEBA\Dataset\Templates\MRI225\NMRI225_Flair.nii'
-# template = r'C:\TFG\PC_NUEVO_PRUEBA\Dataset\Templates\MNI152\mni_icbm152_t1_tal_nlin_sym_09a.nii'
-# template = r'C:\TFG\PC_NUEVO_PRUEBA\Dataset\Templates\SRI24\T1.nii'
+template = r'C:\TFG\PC_NUEVO_PRUEBA\data\templates\MRI225\NMRI225_Flair.nii'
+# template = r'C:\TFG\PC_NUEVO_PRUEBA\data\templates\MNI152\mni_icbm152_t1_tal_nlin_sym_09a.nii'
+# template = r'C:\TFG\PC_NUEVO_PRUEBA\data\templates\SRI24\T1.nii'
 
 ```
 

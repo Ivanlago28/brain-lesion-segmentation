@@ -13,6 +13,6 @@ nnUNet_inference/
 *.npz
 
 # Registration templates only
-!/Dataset/Templates/MRI225/NMRI225_Flair.nii
-!/Dataset/Templates/MNI152/mni_icbm152_t1_tal_nlin_sym_09a.nii
-!/Dataset/Templates/SRI24/T1.nii
+!/data/templates/MRI225/NMRI225_Flair.nii
+!/data/templates/MNI152/mni_icbm152_t1_tal_nlin_sym_09a.nii
+!/data/templates/SRI24/T1.nii
