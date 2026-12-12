@@ -16,7 +16,7 @@ Separate virtual environments were used in this thesis to satisfy the different 
 
 #### A. Drivers and compatibility
 
-The thesis specifies NVIDIA driver 560.94 or newer for its CUDA 12.6 setup. 
+Section 1.4 of the thesis documents Windows 11, PyTorch 2.6.0 and CUDA 12.6 for nnU-Net v2. The thesis specifies NVIDIA driver 560.94 or newer for its CUDA 12.6 setup. 
 #### B. Framework installation
 
 Create and activate an isolated Python environment. For example, the following PowerShell environment creation commands are illustrative additions, not a verbatim record of the original installation:
@@ -106,7 +106,11 @@ python src/dataset_preparation/DATASET_ESCLEROSIS.py
 python src/dataset_preparation/DATASET_METASTASIS.py
 ```
 
-The scripts rename images and masks and generate participants.tsv. They use fixed participant thresholds; verify that the generated split matches the intended cohort before training.
+The scripts rename images and masks and generate participants.tsv.
+
+According to Sections 3.1.2–3.1.3, both datasets used one acquisition per patient, with 60 training cases and 15 test cases. MSLesSeg used the first acquisition (time point T1), with FLAIR and T1 images and the associated mask. The original preparation script points to `MSLesSeg Dataset.zip` extracted contents. For MetaS-RD, the thesis specifies priority for HR, then GD/Gd, then the most recent acquisition; nonzero tumor labels are merged into one lesion class. The archived metastasis script prioritizes HR and GD but does not explicitly sort by acquisition date, so verify that fallback manually.
+
+The notebook sets Python and NumPy seeds to 123 and samples the test partition by participant group using `random_state=1`. It saves train/test CSVs and can reuse them. These original CSVs are no longer available; preserve regenerated partitions across templates and architectures and verify the 60/15 counts. They use fixed participant thresholds; verify that the generated split matches the intended cohort before training.
 
 ## A.4 MRI preprocessing
 
@@ -122,6 +126,8 @@ template = r'C:\TFG\PC_NUEVO_PRUEBA\data\templates\MRI225\NMRI225_Flair.nii'
 ```
 
 The paths above use a consistent local Templates directory; adjust to the actual files. The three template binaries are now included under `data/templates/`. Repository note: install Git LFS and run `git lfs pull` after cloning to retrieve MRI225. Redistribution terms remain subject to review.
+
+Repository note: the final saved notebook cell has a multiple-sclerosis input path but an active metastasis (T1-only) call. Select the matching input path and sequence before execution. It also deletes existing output and split files; review these operations and retain generated split CSVs. The archived notebook is intentionally unchanged.
 
 Choose the dataset-specific call:
 
@@ -148,6 +154,8 @@ Transfer the resulting dataset to nnUNet_raw. Each dataset contains imagesTr, la
 | 810 | Brain metastases | MRI225 |
 | 820 | Brain metastases | MNI152 |
 | 830 | Brain metastases | SRI24 |
+
+Table 4.1 of the thesis records 15 completed experimental configurations: all 12 multiple-sclerosis combinations (three templates, two dimensions, two architectures), plus MRI225 metastasis with nnU-Net 2D and 3D and U-Mamba 3D. The remaining nine planned combinations were not executed due to computational limitations. Section 3.4.3 specifies the default `nnUNetTrainer` with ResEnc M plans for nnU-Net and `nnUNetTrainerUMambaBot` for U-Mamba. Five folds are trained and combined at inference; 2D and 3D are evaluated separately, not ensembled together.
 
 The following commands reproduce the appendix's 2D example for dataset 450. Repeat with the appropriate dataset ID and configuration for other experiments, including 3d_fullres. Exact local trainer changes and experiment-specific epoch settings remain undocumented.
 
@@ -211,4 +219,4 @@ Use [BioImage Suite Web Editor](https://bioimagesuiteweb.github.io/webapp/editor
 
 ## Reproducibility limitations
 
-The original thesis PDF and template binaries are included. Exact upstream revisions, trainer modifications and preprocessing dependency versions remain to be recovered. No experiments have been rerun. The examples above preserve the documented training workflow, not a guarantee of compatibility with current upstream releases.
+The original thesis PDF and template binaries are included. The original environments, generated splits, checkpoints and evaluation JSON files are no longer available. Exact upstream revisions, trainer modifications, epoch counts and preprocessing dependency versions are not established. The saved notebook contains a final error output and is not a verified end-to-end execution. The original thesis is the reference for historical results. No experiments have been rerun. The examples above preserve the documented training workflow, not a guarantee of compatibility with current upstream releases.
